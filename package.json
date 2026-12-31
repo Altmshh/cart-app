@@ -1,0 +1,27 @@
+{
+  "name": "cart-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "node scripts/build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Altmshh/cart-app.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Altmshh/cart-app/issues"
+  },
+  "homepage": "https://github.com/Altmshh/cart-app#readme",
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  }
+}
