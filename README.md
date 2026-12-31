@@ -223,8 +223,6 @@ git push origin main
 
 ### 3. Linux / Shell Commands Executed on GitHub Runner (`ubuntu-latest`)
 
-**In `hello.yml` (dynamic GitHub context expressions):**
-
 **In `hello.yml` (expressions, env, vars, and secrets):**
 
 ```bash
