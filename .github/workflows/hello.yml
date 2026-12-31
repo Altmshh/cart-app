@@ -11,13 +11,22 @@ on:
       - "**.md"
   workflow_dispatch:
 
+env:
+  APP_ENV: development
+
 jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
       - name: Say hello
+        env:
+          STEP_MSG: "Testing env, vars, and secrets"
         run: |
           echo "Hello, ${{ github.actor }}!"
           echo "Event: ${{ github.event_name }}"
           echo "Branch/Ref: ${{ github.ref }}"
           echo "Repo: ${{ github.repository }}"
+          echo "Env (workflow): $APP_ENV"
+          echo "Env (step): $STEP_MSG"
+          echo "Repo Variable: ${{ vars.APP_NAME }}"
+          echo "Repo Secret: ${{ secrets.DEMO_TOKEN }}"
