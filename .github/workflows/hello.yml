@@ -15,8 +15,9 @@ jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
-
       - name: Say hello
-        run: echo "Hello, world!"
+        run: |
+          echo "Hello, ${{ github.actor }}!"
+          echo "Event: ${{ github.event_name }}"
+          echo "Branch/Ref: ${{ github.ref }}"
+          echo "Repo: ${{ github.repository }}"
