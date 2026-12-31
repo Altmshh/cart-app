@@ -136,7 +136,9 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-### `.github/workflows/hello.yml` (Practice Workflow)
+### 3. Hello Workflow (`.github/workflows/hello.yml`)
+
+Starter and practice workflow covering triggers (`push`, `pull_request`, `paths-ignore`, `workflow_dispatch`), GitHub context expressions, **environment variables (`env`)**, **repository variables (`vars`)**, and **repository secrets (`secrets`)**.
 
 ```yaml
 name: hello
@@ -152,17 +154,34 @@ on:
       - "**.md"
   workflow_dispatch:
 
+env:
+  APP_ENV: development
+
 jobs:
   say-hello:
     runs-on: ubuntu-latest
     steps:
       - name: Say hello
+        env:
+          STEP_MSG: "Testing env, vars, and secrets"
         run: |
           echo "Hello, ${{ github.actor }}!"
           echo "Event: ${{ github.event_name }}"
           echo "Branch/Ref: ${{ github.ref }}"
           echo "Repo: ${{ github.repository }}"
+          echo "Env (workflow): $APP_ENV"
+          echo "Env (step): $STEP_MSG"
+          echo "Repo Variable: ${{ vars.APP_NAME }}"
+          echo "Repo Secret: ${{ secrets.DEMO_TOKEN }}"
 ```
+
+#### Variables & Secrets Setup (GitHub)
+
+1. Go to **Settings → Secrets and variables → Actions**.
+2. Under **Variables**, add: `APP_NAME` = `Cart App`.
+3. Under **Secrets**, add: `DEMO_TOKEN` = `<your-secret-value>` (GitHub masks this as `***` in workflow logs).
+
+````
 
 ## Commands Used (Local & GitHub Actions Runner)
 
@@ -183,7 +202,7 @@ npm run format
 
 # Build static files into dist/
 npm run build
-```
+````
 
 ### 2. Git Commands Used
 
@@ -206,11 +225,17 @@ git push origin main
 
 **In `hello.yml` (dynamic GitHub context expressions):**
 
+**In `hello.yml` (expressions, env, vars, and secrets):**
+
 ```bash
 echo "Hello, ${{ github.actor }}!"
 echo "Event: ${{ github.event_name }}"
 echo "Branch/Ref: ${{ github.ref }}"
 echo "Repo: ${{ github.repository }}"
+echo "Env (workflow): $APP_ENV"
+echo "Env (step): $STEP_MSG"
+echo "Repo Variable: ${{ vars.APP_NAME }}"
+echo "Repo Secret: ${{ secrets.DEMO_TOKEN }}"
 ```
 
 **In `ci.yml`:**
